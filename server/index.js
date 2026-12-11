@@ -21,6 +21,6 @@ io.on('connection',s=>{
  s.on('webrtc:ice',({candidate}={})=>{const r=rooms.get(s.data.room);if(!r)return;const target=s.data.role==='host'?r.guest:r.host;if(target)io.to(target).emit('webrtc:ice',{candidate});});
  s.on('room:leave',()=>leave(s));s.on('disconnect',()=>leave(s));
 });
-function leave(s){const code=s.data.room,role=s.data.role;if(!code||!role)return;const r=rooms.get(code);s.leave(code);s.data.room=null;s.data.role=null;if(!r)return;r[role]=null;r.ready[role]=false;r.capture=null;const other=role==='host'?r.guest:r.host;if(other)io.to(other).emit('peer:left');publish(r);if(!r.host&&!r.guest){clearTimeout(r.expiry);rooms.delete(code);}else{r.expiry=setTimeout(()=>{io.to(code).emit('room:expired');rooms.delete(code)},30*60*1000);}}
+function leave(s){const code=s.data.room,role=s.data.role;if(!code||!role)return;const r=rooms.get(code);s.leave(code);s.data.room=null;s.data.role=null;if(!r)return;if(role==='host'){clearTimeout(r.expiry);if(r.guest)io.to(r.guest).emit('room:closed');rooms.delete(code);return;}r.guest=null;r.ready={host:false,guest:false};r.capture=null;if(r.host)io.to(r.host).emit('peer:left');publish(r);}
 if(process.env.NODE_ENV==='production'){app.use(express.static(root));app.get('*',(_,res)=>res.sendFile(path.join(root,'index.html')));}
 const port=process.env.PORT||3001;http.listen(port,()=>console.log(`SNAPBOX server: http://localhost:${port}`));
