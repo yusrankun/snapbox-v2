@@ -34,3 +34,9 @@ The project includes public Google STUN servers. STUN will not connect every net
 
 ## Current limitations
 Capture is near-simultaneous, not frame-perfect: network latency and browser rendering can cause small timing differences. TURN, rate limiting, stricter origin policy, persistent room storage and production monitoring are recommended before public launch.
+
+
+## Latest photobooth updates
+- Frame selection is now available after the photo session, with an immediate photo-strip preview.
+- Added Solo Photo mode: take four self-portraits without creating or joining a room.
+- Shared-room sessions still use synchronized countdowns and side-by-side captures; filters remain host-controlled.
