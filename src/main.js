@@ -1,7 +1,6 @@
-
 import './style.css';
 import {io} from 'socket.io-client';
-const $=id=>document.getElementById(id),socket=io();
+const $=id=>document.getElementById(id),socket=io({reconnection:true,reconnectionAttempts:5,reconnectionDelay:1000,reconnectionDelayMax:5000,timeout:10000});
 const ids=['home','join','room','solo','result'];
 let role=null,code=null,stream=null,pc=null,remote=null,ready=false,mirror=true,photos=[],captureId=null,pendingIce=[],peerPresent=false,roomHasTwo=false,offerStarted=false,captureTimer=null,photoStyle={filter:'natural',frame:'cream'},sessionMode='duo',soloMirror=true,selectedLayout='solo-portrait';
 const config={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
@@ -96,6 +95,7 @@ socket.on('capture:start',({id})=>startCapture(id));socket.on('capture:next',nex
 socket.on('capture:complete',()=>{$('countdown').classList.add('hidden');sessionMode='duo';$('caption').value='MILES APART, CLOSE AT HEART';render().then(()=>page('result')).catch(error=>{console.error(error);toast(`Could not create your photo strip: ${error?.message||'Unknown rendering error'}`)})});
 socket.on('peer:left',()=>{peerPresent=false;roomHasTwo=false;offerStarted=false;pc?.close();pc=null;pendingIce=[];$('remoteVideo').srcObject=null;$('remotePlaceholder').classList.remove('hidden');$('remoteStatus').textContent='DISCONNECTED';$('rtcState').textContent='—';$('readyBtn').disabled=true;toast('Your person left the room')});
 socket.on('room:expired',()=>{toast('This room expired');leave()});
+socket.on('room:closed',()=>{toast('The host closed this room');leave()});
 socket.on('connect_error',error=>{console.error('Socket connection error:',error);toast('Cannot connect to SNAPBOX server. Check npm run dev.')});
-socket.on('disconnect',()=>{if(code)toast('Server connection lost. Please reconnect.')});
+socket.on('disconnect',reason=>{if(code)toast('Server connection lost. Please reconnect.')});
 const invite=new URLSearchParams(location.search).get('room');if(invite){page('join');$('codeInput').value=invite.toUpperCase()}
