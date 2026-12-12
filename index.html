@@ -1,51 +1,201 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f1e9"><title>SNAPBOX — Together, miles apart</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"></head>
-<body><div class="shell">
-<header><a class="brand" href="/"> <i>s.</i> SNAPBOX<span>.</span></a><small>DIFFERENT PLACES. SAME MOMENT.</small><button id="howBtn" class="link">HOW IT WORKS ↗</button></header>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e9">
+<title>SNAPBOX — Together, miles apart</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="/"><i>s.</i> SNAPBOX<span>.</span></a>
+  <small>DIFFERENT PLACES. SAME MOMENT.</small>
+  <button id="howBtn" class="link">HOW IT WORKS ↗</button>
+</header>
 <main>
 <section id="home" class="view home">
- <div><label class="eyebrow">YOUR LITTLE PRIVATE PHOTO STUDIO</label><h1>Close, even<br>when <em>far away.</em></h1><p>Make a little memory together or take a moment for yourself.<br>A private photobooth for two hearts in two places — or one.</p><button id="createBtn" class="primary">Create a private room <b>↗</b></button> <button id="showJoinBtn" class="secondary">I have an invite code</button> <button id="soloBtn" class="secondary">Take photos by myself ♡</button><div class="meta">01 — 02 PEOPLE　　SOLO OR PRIVATE ROOM</div></div>
- <div class="polaroids"><div class="polaroid back"><div>♡</div><small>your favorite person</small></div><div class="polaroid front"><div>✿</div><small>you + me, always</small></div></div>
+  <div>
+    <label class="eyebrow">YOUR LITTLE PRIVATE PHOTO STUDIO</label>
+    <h1>Close, even<br>when <em>far away.</em></h1>
+    <p>Make a little memory together or take a moment for yourself.<br>A private photobooth for two hearts in two places — or one.</p>
+    <button id="createBtn" class="primary">Create a private room <b>↗</b></button>
+    <button id="showJoinBtn" class="secondary">I have an invite code</button>
+    <button id="soloBtn" class="secondary">Take photos by myself ♡</button>
+    <div class="meta">01 — 02 PEOPLE　　SOLO OR PRIVATE ROOM</div>
+  </div>
+  <div class="polaroids">
+    <div class="polaroid back"><div>♡</div><small>your favorite person</small></div>
+    <div class="polaroid front"><div>✿</div><small>you + me, always</small></div>
+  </div>
 </section>
+
 <section id="solo" class="view hidden solo-view">
- <div class="roomhead"><div><label class="eyebrow">YOUR PERSONAL PHOTO STUDIO</label><h2>A moment <em>for you.</em></h2><p>Four little photos, just you and your favorite mood.</p></div><button id="soloBackBtn" class="link">← BACK HOME</button></div>
- <div class="solo-stage"><video id="soloVideo" autoplay playsinline muted></video><div id="soloPlaceholder" class="placeholder"><b>◎</b><strong>Your camera</strong><small>Allow camera access</small></div><span class="watermark">JUST YOU ♡</span></div>
- <div class="solo-controls"><span id="soloProgress">READY FOR YOUR FOUR MOMENTS</span><button id="soloStartBtn" class="primary">Start photo session ♡</button><button id="soloMirrorBtn" class="secondary">↔ MIRROR</button></div>
- <section class="studio-settings solo-settings" aria-label="Solo photobooth filters">
-  <div class="settings-heading"><div><label class="eyebrow">MAKE IT YOURS</label><h3>Your photobooth mood <em>♡</em></h3></div><small>PREVIEW YOUR FILTER LIVE</small></div>
-  <div class="setting-group"><div class="setting-title"><b>01 / FILTER</b><span>Choose your mood</span></div><div class="choice-grid filters-grid">
-   <button class="choice active" data-filter="natural"><span class="choice-swatch swatch-natural">Aa</span><b>Natural</b><small>Original tone</small></button>
-   <button class="choice" data-filter="beauty"><span class="choice-swatch swatch-beauty">Aa</span><b>Beauty</b><small>Soft & bright</small></button>
-   <button class="choice" data-filter="bw"><span class="choice-swatch swatch-bw">Aa</span><b>B&W</b><small>Classic mono</small></button>
-   <button class="choice" data-filter="vintage"><span class="choice-swatch swatch-vintage">Aa</span><b>Vintage</b><small>Warm film</small></button>
-   <button class="choice" data-filter="cool"><span class="choice-swatch swatch-cool">Aa</span><b>Cool</b><small>Clean blue</small></button>
-  </div></div>
-  <p class="settings-note">Your chosen filter appears in the live preview and all four photos. Choose your frame after the session. ♡</p>
- </section>
+  <div class="roomhead">
+    <div>
+      <label class="eyebrow">YOUR PERSONAL PHOTO STUDIO</label>
+      <h2>A moment <em>for you.</em></h2>
+      <p>Four little photos, just you and your favorite mood.</p>
+    </div>
+    <button id="soloBackBtn" class="link">← BACK HOME</button>
+  </div>
+  <div class="solo-stage">
+    <video id="soloVideo" autoplay playsinline muted></video>
+    <div id="soloPlaceholder" class="placeholder"><b>◎</b><strong>Your camera</strong><small>Allow camera access</small></div>
+    <span class="watermark">JUST YOU ♡</span>
+  </div>
+  <div class="solo-controls">
+    <span id="soloProgress">READY FOR YOUR FOUR MOMENTS</span>
+    <button id="soloStartBtn" class="primary">Start photo session ♡</button>
+    <button id="soloMirrorBtn" class="secondary">↔ MIRROR</button>
+  </div>
+  <section class="studio-settings solo-settings" aria-label="Solo photobooth filters">
+    <div class="settings-heading">
+      <div><label class="eyebrow">MAKE IT YOURS</label><h3>Your photobooth mood <em>♡</em></h3></div>
+      <small>PREVIEW YOUR FILTER LIVE</small>
+    </div>
+    <div class="setting-group">
+      <div class="setting-title"><b>01 / FILTER</b><span>Choose your mood</span></div>
+      <div class="choice-grid filters-grid">
+        <button class="choice active" data-filter="natural"><span class="choice-swatch swatch-natural">Aa</span><b>Natural</b><small>Original tone</small></button>
+        <button class="choice" data-filter="beauty"><span class="choice-swatch swatch-beauty">Aa</span><b>Beauty</b><small>Soft & bright</small></button>
+        <button class="choice" data-filter="bw"><span class="choice-swatch swatch-bw">Aa</span><b>B&W</b><small>Classic mono</small></button>
+        <button class="choice" data-filter="vintage"><span class="choice-swatch swatch-vintage">Aa</span><b>Vintage</b><small>Warm film</small></button>
+        <button class="choice" data-filter="cool"><span class="choice-swatch swatch-cool">Aa</span><b>Cool</b><small>Clean blue</small></button>
+      </div>
+    </div>
+    <p class="settings-note">Your chosen filter appears in the live preview and all four photos. Choose your frame after the session. ♡</p>
+  </section>
 </section>
-<section id="join" class="view hidden centered"><button id="backHome" class="link">← BACK</button><label class="eyebrow">YOU’RE INVITED</label><h2>Someone saved<br>a <em>spot for you.</em></h2><p>Enter the private room code your person shared.</p><input id="codeInput" class="code" maxlength="6" placeholder="ABC123"><button id="joinBtn" class="primary">Join their room ↗</button><div id="joinError" class="error hidden"></div></section>
+
+<section id="join" class="view hidden centered">
+  <button id="backHome" class="link">← BACK</button>
+  <label class="eyebrow">YOU’RE INVITED</label>
+  <h2>Someone saved<br>a <em>spot for you.</em></h2>
+  <p>Enter the private room code your person shared.</p>
+  <input id="codeInput" class="code" maxlength="6" placeholder="ABC123">
+  <button id="joinBtn" class="primary">Join their room ↗</button>
+  <div id="joinError" class="error hidden"></div>
+</section>
+
 <section id="room" class="view hidden">
- <div class="roomhead"><div><label class="eyebrow">YOUR PRIVATE SPACE</label><h2>Just us <em>two.</em></h2></div><div class="roomcode"><small>ROOM CODE</small><b id="codeLabel">------</b><button id="copyBtn" class="link">COPY INVITE ↗</button></div></div>
- <div class="status"><span><i id="statusDot"></i><b id="statusText">WAITING FOR YOUR PERSON</b></span><span id="roleText">HOST</span></div>
- <div class="videos">
-  <article class="videoCard"><div class="vlabel"><b id="localLabel">YOU</b><small id="localStatus">CAMERA STARTING</small></div><div class="stage"><video id="localVideo" autoplay playsinline muted></video><div id="localPlaceholder" class="placeholder"><b>◎</b><strong>Your camera</strong><small>Allow camera access</small></div><span class="watermark">YOU</span></div><div class="tools"><label>CAMERA <select id="cameraSelect"></select></label><button id="mirrorBtn" class="link">↔ MIRROR</button></div></article>
-  <article class="videoCard"><div class="vlabel"><b id="remoteLabel">YOUR PERSON</b><small id="remoteStatus">NOT HERE YET</small></div><div class="stage"><video id="remoteVideo" autoplay playsinline></video><div id="remotePlaceholder" class="placeholder"><b>♡</b><strong>Waiting for your person</strong><small>They’ll appear here when connected</small></div><span class="watermark">YOUR PERSON</span></div><div class="tools"><span>♡ PRIVATE LIVE CONNECTION</span><span id="rtcState">—</span></div></article>
- </div>
- <section class="studio-settings" aria-label="Photobooth style settings">
-  <div class="settings-heading"><div><label class="eyebrow">MAKE IT YOURS</label><h3>Our photobooth style <em>♡</em></h3></div><small id="settingsPermission">HOST CONTROLS THE LOOK</small></div>
-  <div class="setting-group"><div class="setting-title"><b>01 / FILTER</b><span>Choose a mood</span></div><div class="choice-grid filters-grid">
-   <button class="choice active" data-filter="natural"><span class="choice-swatch swatch-natural">Aa</span><b>Natural</b><small>Original tone</small></button>
-   <button class="choice" data-filter="beauty"><span class="choice-swatch swatch-beauty">Aa</span><b>Beauty</b><small>Soft & bright</small></button>
-   <button class="choice" data-filter="bw"><span class="choice-swatch swatch-bw">Aa</span><b>B&W</b><small>Classic mono</small></button>
-   <button class="choice" data-filter="vintage"><span class="choice-swatch swatch-vintage">Aa</span><b>Vintage</b><small>Warm film</small></button>
-   <button class="choice" data-filter="cool"><span class="choice-swatch swatch-cool">Aa</span><b>Cool</b><small>Clean blue</small></button>
-  </div></div>
-  <p class="settings-note" id="settingsNote">Both of you will see the same filter. Choose your frame after the photo session. ♡</p>
- </section>
- <div class="readybox"><div><strong>Ready when you are.</strong><p id="readyHelp">Both of you need to be ready before the countdown begins.</p><div class="readystates"><span id="hostReady">○ YOU</span><span id="guestReady">○ YOUR PERSON</span></div></div><div><button id="readyBtn" class="primary" disabled>I’m ready ♡</button><button id="leaveBtn" class="secondary">Leave room</button></div></div>
+  <div class="roomhead">
+    <div><label class="eyebrow">YOUR PRIVATE SPACE</label><h2>Just us <em>two.</em></h2></div>
+    <div class="roomcode"><small>ROOM CODE</small><b id="codeLabel">------</b><button id="copyBtn" class="link">COPY INVITE ↗</button></div>
+  </div>
+  <div class="status"><span><i id="statusDot"></i><b id="statusText">WAITING FOR YOUR PERSON</b></span><span id="roleText">HOST</span></div>
+  <div class="videos">
+    <article class="videoCard">
+      <div class="vlabel"><b id="localLabel">YOU</b><small id="localStatus">CAMERA STARTING</small></div>
+      <div class="stage">
+        <video id="localVideo" autoplay playsinline muted></video>
+        <div id="localPlaceholder" class="placeholder"><b>◎</b><strong>Your camera</strong><small>Allow camera access</small></div>
+        <span class="watermark">YOU</span>
+      </div>
+      <div class="tools"><label>CAMERA <select id="cameraSelect"></select></label><button id="mirrorBtn" class="link">↔ MIRROR</button></div>
+    </article>
+    <article class="videoCard">
+      <div class="vlabel"><b id="remoteLabel">YOUR PERSON</b><small id="remoteStatus">NOT HERE YET</small></div>
+      <div class="stage">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <div id="remotePlaceholder" class="placeholder"><b>♡</b><strong>Waiting for your person</strong><small>They’ll appear here when connected</small></div>
+        <span class="watermark">YOUR PERSON</span>
+      </div>
+      <div class="tools"><span>♡ PRIVATE LIVE CONNECTION</span><span id="rtcState">—</span></div>
+    </article>
+  </div>
+  <section class="studio-settings" aria-label="Photobooth style settings">
+    <div class="settings-heading">
+      <div><label class="eyebrow">MAKE IT YOURS</label><h3>Our photobooth style <em>♡</em></h3></div>
+      <small id="settingsPermission">HOST CONTROLS THE LOOK</small>
+    </div>
+    <div class="setting-group">
+      <div class="setting-title"><b>01 / FILTER</b><span>Choose a mood</span></div>
+      <div class="choice-grid filters-grid">
+        <button class="choice active" data-filter="natural"><span class="choice-swatch swatch-natural">Aa</span><b>Natural</b><small>Original tone</small></button>
+        <button class="choice" data-filter="beauty"><span class="choice-swatch swatch-beauty">Aa</span><b>Beauty</b><small>Soft & bright</small></button>
+        <button class="choice" data-filter="bw"><span class="choice-swatch swatch-bw">Aa</span><b>B&W</b><small>Classic mono</small></button>
+        <button class="choice" data-filter="vintage"><span class="choice-swatch swatch-vintage">Aa</span><b>Vintage</b><small>Warm film</small></button>
+        <button class="choice" data-filter="cool"><span class="choice-swatch swatch-cool">Aa</span><b>Cool</b><small>Clean blue</small></button>
+      </div>
+    </div>
+    <p class="settings-note" id="settingsNote">Both of you will see the same filter. Choose your frame after the photo session. ♡</p>
+  </section>
+  <div class="readybox">
+    <div>
+      <strong>Ready when you are.</strong>
+      <p id="readyHelp">Both of you need to be ready before the countdown begins.</p>
+      <div class="readystates"><span id="hostReady">○ YOU</span><span id="guestReady">○ YOUR PERSON</span></div>
+    </div>
+    <div><button id="readyBtn" class="primary" disabled>I’m ready ♡</button><button id="leaveBtn" class="secondary">Leave room</button></div>
+  </div>
 </section>
-<section id="result" class="view hidden"><div class="resulthead"><label class="eyebrow" id="resultEyebrow">A MEMORY, MADE TOGETHER</label><h2>Look what we <em>made.</em></h2><p id="resultIntro">Two places, one little photo strip. Keep it close.</p></div><div class="resultgrid"><div class="strip"><canvas id="stripCanvas" width="1000" height="2100"></canvas></div><div class="resulttools"><strong>Your little keepsake</strong><p id="resultDescription">Your four moments, side by side, in one photo strip.</p><label>CHOOSE YOUR FRAME</label><div class="choice-grid result-frames"><button class="choice frame-choice active" data-result-frame="cream"><span class="frame-swatch frame-cream"><i></i></span><b>Cream</b></button><button class="choice frame-choice" data-result-frame="pink"><span class="frame-swatch frame-pink"><i></i></span><b>Lovely Pink</b></button><button class="choice frame-choice" data-result-frame="midnight"><span class="frame-swatch frame-midnight"><i></i></span><b>Midnight</b></button><button class="choice frame-choice" data-result-frame="sage"><span class="frame-swatch frame-sage"><i></i></span><b>Sage</b></button></div><label>PHOTO STRIP CAPTION</label><input id="caption" value="MILES APART, CLOSE AT HEART" maxlength="32"><button id="downloadBtn" class="primary">Download our photo strip ↓</button><button id="againBtn" class="secondary">Take another set ↻</button><button id="homeBtn" class="link">BACK TO SNAPBOX HOME</button></div></div></section>
-</main><footer><span>SNAPBOX © 2026</span><span>MADE WITH A LITTLE LOVE ♡</span><span>PHOTOS STAY IN YOUR BROWSER</span></footer></div>
-<div id="countdown" class="countdown hidden"><b id="countNumber">3</b><small id="countText">GET READY</small></div><div id="toast" class="toast hidden"></div>
-<dialog id="howDialog"><button id="closeHow" class="dialogclose">×</button><label class="eyebrow">A QUICK LITTLE GUIDE</label><h2>How it <em>works.</em></h2><ol><li>Create a private room and share the invite link.</li><li>Your person joins from their phone or computer.</li><li>Allow camera access and check both live previews.</li><li>Both tap READY. Four synchronized moments begin.</li><li>Choose a frame after the session, preview your photos, and download your strip.</li><li>Or open Solo Photo to take four portraits by yourself.</li></ol><p>Live video uses an encrypted WebRTC connection. Signaling is handled by the SNAPBOX server.</p></dialog>
-<script type="module" src="/src/main.js"></script></body></html>
+
+<section id="result" class="view hidden">
+  <div class="resulthead">
+    <label class="eyebrow" id="resultEyebrow">A MEMORY, MADE TOGETHER</label>
+    <h2>Your little keepsake</h2>
+    <p id="resultIntro">Four portraits, just you in one photo strip.</p>
+  </div>
+  <div class="resultgrid">
+    <div class="strip"><canvas id="stripCanvas" width="1000" height="2100"></canvas></div>
+    <div class="resulttools">
+      <label>CHOOSE YOUR LAYOUT</label>
+      <div class="layout-picker">
+        <div class="layout-category" data-layout-mode="solo">
+          <b>SOLO MODE</b>
+          <div class="layout-options">
+            <button class="layout-choice active" data-layout="solo-portrait"><span class="layout-icon icon-two-col"><i></i><i></i><i></i><i></i></span><strong>Portrait</strong><small>2 columns</small></button>
+            <button class="layout-choice" data-layout="solo-landscape"><span class="layout-icon icon-one-col"><i></i><i></i><i></i></span><strong>Landscape</strong><small>1 column</small></button>
+            <button class="layout-choice" data-layout="solo-editorial"><span class="layout-icon icon-editorial"><i></i><i></i><i></i></span><strong>Editorial</strong><small>Scrapbook</small></button>
+          </div>
+        </div>
+        <div class="layout-category" data-layout-mode="duo">
+          <b>DUO MODE</b>
+          <div class="layout-options">
+            <button class="layout-choice" data-layout="duo-portrait"><span class="layout-icon icon-two-col"><i></i><i></i><i></i><i></i></span><strong>Portrait</strong><small>Host + Guest</small></button>
+            <button class="layout-choice" data-layout="duo-landscape"><span class="layout-icon icon-one-col"><i></i><i></i><i></i></span><strong>Landscape</strong><small>Paired frames</small></button>
+            <button class="layout-choice" data-layout="duo-editorial"><span class="layout-icon icon-editorial"><i></i><i></i><i></i></span><strong>Editorial</strong><small>Scrapbook</small></button>
+          </div>
+        </div>
+      </div>
+      <label id="resultFrameHeading">CHOOSE YOUR FRAME</label>
+      <div class="choice-grid result-frames">
+        <button class="choice frame-choice active" data-result-frame="cream"><span class="frame-swatch frame-cream"><i></i></span><b>Cream</b></button>
+        <button class="choice frame-choice" data-result-frame="pink"><span class="frame-swatch frame-pink"><i></i></span><b>Lovely Pink</b></button>
+        <button class="choice frame-choice" data-result-frame="midnight"><span class="frame-swatch frame-midnight"><i></i></span><b>Midnight</b></button>
+        <button class="choice frame-choice" data-result-frame="sage"><span class="frame-swatch frame-sage"><i></i></span><b>Sage</b></button>
+      </div>
+      <label for="caption">PHOTO STRIP CAPTION</label>
+      <input id="caption" value="MILES APART, CLOSE AT HEART" maxlength="32">
+      <button id="downloadBtn" class="primary">Download our photo strip ↓</button>
+      <button id="againBtn" class="secondary">Take another set ↻</button>
+      <button id="homeBtn" class="link">BACK TO SNAPBOX HOME</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>SNAPBOX © 2026</span><span>MADE WITH A LITTLE LOVE ♡</span><span>PHOTOS STAY IN YOUR BROWSER</span></footer>
+</div>
+<div id="countdown" class="countdown hidden"><b id="countNumber">3</b><small id="countText">GET READY</small></div>
+<div id="toast" class="toast hidden"></div>
+<dialog id="howDialog">
+  <button id="closeHow" class="dialogclose">×</button>
+  <label class="eyebrow">A QUICK LITTLE GUIDE</label>
+  <h2>How it <em>works.</em></h2>
+  <ol>
+    <li>Create a private room and share the invite link.</li>
+    <li>Your person joins from their phone or computer.</li>
+    <li>Allow camera access and check both live previews.</li>
+    <li>Both tap READY. Four synchronized moments begin.</li>
+    <li>Choose a frame after the session, preview your photos, and download your strip.</li>
+    <li>Or open Solo Photo to take four portraits by yourself.</li>
+  </ol>
+  <p>Live video uses an encrypted WebRTC connection. Signaling is handled by the SNAPBOX server.</p>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
